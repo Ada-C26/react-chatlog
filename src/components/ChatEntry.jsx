@@ -13,7 +13,12 @@ const ChatEntry = (props) => {
           <p className="entry-time">
             <TimeStamp time={props.timeStamp} />
           </p>
-          <button className="like">🤍</button>
+          <button
+            className="like"
+            onClick={() => props.updateLike(props.id)}
+          >
+            {props.liked ? '❤️' : '🤍'}
+          </button>
         </section>
       </article>
     );
@@ -28,7 +33,12 @@ const ChatEntry = (props) => {
           <p className="entry-time">
             <TimeStamp time={props.timeStamp} />
           </p>
-          <button className="like">🤍</button>
+          <button
+            className="like"
+            onClick={() => props.updateLike(props.id)}
+          >
+            {props.liked ? '❤️' : '🤍'}
+          </button>
         </section>
       </article>
     );
@@ -40,7 +50,8 @@ ChatEntry.propTypes = {
   sender: PropTypes.string.isRequired,
   body: PropTypes.string.isRequired,
   timeStamp: PropTypes.string.isRequired,
-  liked: PropTypes.bool.isRequired
+  liked: PropTypes.bool.isRequired,
+  updateLike: PropTypes.func.isRequired
 };
 
 export default ChatEntry;
