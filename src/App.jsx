@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import './App.css';
 import ChatLog from './components/ChatLog';
@@ -25,8 +24,10 @@ const App = () => {
   return (
     <div id="App">
       <header>
-        <h1>Application title</h1>
-        <p>{likeCount} ❤️s</p>
+        <h1>Chat between Vladimir and Estragon</h1>
+        <section id="heartWidget">
+          {likeCount} ❤️s
+        </section>
       </header>
       <main>
         {/* Wave 02: Render the full chat log */}
