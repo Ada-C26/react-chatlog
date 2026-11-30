@@ -1,22 +1,16 @@
-
 import './App.css';
-import ChatEntry from './components/ChatEntry';
+import ChatLog from './components/ChatLog'; // Wave 02
 import messages from './data/messages.json';
 
 const App = () => {
-  const firstMessage = messages[0];
-
   return (
     <div id="App">
       <header>
         <h1>Application title</h1>
       </header>
       <main>
-        <ChatEntry
-          sender={firstMessage.sender}
-          body={firstMessage.body}
-          timeStamp={firstMessage.timeStamp}
-        />
+        {/* Wave 02: Render the full chat log */}
+        <ChatLog entries={messages} />
       </main>
     </div>
   );
