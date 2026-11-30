@@ -8,9 +8,12 @@ const ChatLog = (props) => {
       {props.entries.map((entry) => (
         <ChatEntry
           key={entry.id}
+          id={entry.id}
           sender={entry.sender}
           body={entry.body}
           timeStamp={entry.timeStamp}
+          liked={entry.liked}
+          onLike={props.onLike}
         />
       ))}
     </section>
@@ -19,6 +22,7 @@ const ChatLog = (props) => {
 
 ChatLog.propTypes = {
   entries: PropTypes.array.isRequired,
+  onLike: PropTypes.func,
 };
 
 export default ChatLog;
