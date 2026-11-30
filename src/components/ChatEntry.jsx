@@ -4,7 +4,7 @@ import TimeStamp from './TimeStamp';
 
 const ChatEntry = (props) => {
   return (
-    <article className="chat-entry local">
+    <article className={`chat-entry ${props.isLocal ? 'local' : 'remote'}`}>
       <h2 className="entry-name">{props.sender}</h2>
 
       <section className="entry-bubble">
@@ -32,6 +32,7 @@ ChatEntry.propTypes = {
   timeStamp: PropTypes.string.isRequired,
   liked: PropTypes.bool,
   onLike: PropTypes.func,
+  isLocal: PropTypes.bool,
 };
 
 export default ChatEntry;

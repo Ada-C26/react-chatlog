@@ -3,6 +3,8 @@ import PropTypes from 'prop-types';
 import ChatEntry from './ChatEntry';
 
 const ChatLog = (props) => {
+  const localSender = props.entries[0]?.sender;
+
   return (
     <section className="chat-log">
       {props.entries.map((entry) => (
@@ -14,6 +16,7 @@ const ChatLog = (props) => {
           timeStamp={entry.timeStamp}
           liked={entry.liked}
           onLike={props.onLike}
+          isLocal={entry.sender === localSender}
         />
       ))}
     </section>
