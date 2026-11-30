@@ -4,9 +4,17 @@ import TimeStamp from './TimeStamp';
 import './ChatEntry.css';
 
 // Wave 03: Display the heart based on the liked prop
-const ChatEntry = ({ sender, body, timeStamp, liked, onToggleLike }) => {
+// Optional: Support local and remote messages
+const ChatEntry = ({
+  sender,
+  body,
+  timeStamp,
+  liked,
+  onToggleLike,
+  className = 'local',
+}) => {
   return (
-    <article className="chat-entry local">
+    <article className={`chat-entry ${className}`}>
       <h2 className="entry-name">{sender}</h2>
       <section className="entry-bubble">
         <p>{body}</p>
@@ -27,7 +35,9 @@ ChatEntry.propTypes = {
   timeStamp: PropTypes.string.isRequired,
   liked: PropTypes.bool.isRequired,
   onToggleLike: PropTypes.func.isRequired,
+  className: PropTypes.string,
 };
 
 export default ChatEntry;
+
 

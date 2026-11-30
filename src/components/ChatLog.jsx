@@ -3,7 +3,8 @@ import PropTypes from 'prop-types';
 import ChatEntry from './ChatEntry';
 import './ChatLog.css';
 
-// Wave 03: Pass the like status and click handler to each ChatEntry
+// Wave 02: Render a ChatEntry for each message
+// Optional: Set message alignment based on sender
 const ChatLog = ({ entries, onToggleLike }) => {
   return (
     <div className="chat-log">
@@ -15,6 +16,7 @@ const ChatLog = ({ entries, onToggleLike }) => {
           timeStamp={entry.timeStamp}
           liked={entry.liked}
           onToggleLike={() => onToggleLike(entry.id)}
+          className={entry.sender === 'Vladimir' ? 'local' : 'remote'}
         />
       ))}
     </div>
@@ -27,4 +29,5 @@ ChatLog.propTypes = {
 };
 
 export default ChatLog;
+
 
