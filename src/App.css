@@ -5,12 +5,11 @@
 #App header {
   background-color: #222;
   color: #fff;
-  padding-bottom: 0.5rem;
+  padding-bottom: 0;
   position: fixed;
   width: 100%;
   z-index: 100;
   text-align: center;
-  align-items: center;
 }
 
 #App main {
@@ -23,7 +22,9 @@
 #App h1 {
   font-size: 1.5em;
   text-align: center;
-  display: inline-block;
+  display: block;
+  margin: 0;
+  padding: 1em 0;
 }
 
 #App header section {
@@ -41,8 +42,15 @@
 }
 
 #App #heartWidget {
+  display: block;
+  background-color: #e0ffff;
+  color: black;
   font-size: 1.5em;
-  margin: 1em
+  font-weight: bold;
+  padding: 1em;
+  margin: 0;
+  border-top: 2px solid black;
+  border-bottom: 2px solid black;
 }
 
 #App span {
