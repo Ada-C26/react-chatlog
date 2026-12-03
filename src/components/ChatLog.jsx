@@ -11,7 +11,8 @@ const ChatLog = (props) => {
           sender={entry.sender}
           body={entry.body}
           timeStamp={entry.timeStamp}
-          onHeartClick={props.onHeartClick}
+          liked={entry.liked}
+          onLikeToggle={props.onLikeToggle}
         ></ChatEntry>
       </li>
     );

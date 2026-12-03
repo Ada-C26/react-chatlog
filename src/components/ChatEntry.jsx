@@ -1,17 +1,13 @@
 import './ChatEntry.css';
 import TimeStamp from './TimeStamp';
 import PropTypes from 'prop-types';
-import { useState } from 'react';
 
-const ChatEntry = ({ id, sender, body, timeStamp, onHeartClick }) => {
-  const heartClicked = () => {
-    const likedMultiple = !liked;
-    setLiked(likedMultiple);
-    onHeartClick(id, likedMultiple);
-  };
-
-  const [liked, setLiked] = useState(false);
+const ChatEntry = ({ id, sender, body, timeStamp, liked, onLikeToggle }) => {
   const buttonText = liked ? '❤️' : '🤍';
+
+  const likeButtonClicked = () => {
+    onLikeToggle(id);
+  };
 
   return (
     <div className="chat-entry local">
@@ -21,7 +17,7 @@ const ChatEntry = ({ id, sender, body, timeStamp, onHeartClick }) => {
         <p className="entry-time">
           <TimeStamp time={timeStamp} />
         </p>
-        <button className="like" onClick={heartClicked}>
+        <button className="like" onClick={likeButtonClicked}>
           {buttonText}
         </button>
       </section>
@@ -33,6 +29,7 @@ ChatEntry.propTypes = {
   sender: PropTypes.string.isRequired,
   body: PropTypes.string.isRequired,
   timeStamp: PropTypes.string.isRequired,
+  liked: PropTypes.bool,
 };
 
 export default ChatEntry;

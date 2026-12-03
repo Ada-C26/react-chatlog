@@ -5,10 +5,25 @@ import { useState } from 'react';
 import './App.css';
 
 const App = () => {
-  const [likesCount, setLikesCount] = useState(0);
+  const [entriesData, setEntriesData] = useState(messages);
 
-  const likeMessage = (entryId, isLiked) => {
-    setLikesCount((likesCount) => likesCount + (isLiked ? +1 : -1));
+  const likesCount = (data = entriesData) => {
+    let total = 0;
+    for (const entry of data) {
+      total += entry.liked ? 1 : 0;
+    }
+    return total;
+  };
+
+  const toggleLike = (id) => {
+    const entries = entriesData.map((entry) => {
+      if (entry.id === id) {
+        return { ...entry, liked: !entry.liked };
+      } else {
+        return entry;
+      }
+    });
+    setEntriesData(entries);
   };
 
   return (
@@ -19,9 +34,9 @@ const App = () => {
       <main>
         <h1>Welcome</h1>
         <section>
-          <p>Total likes: {likesCount} ❤️s</p>
+          <p>Total likes: {likesCount()} ❤️s</p>
         </section>
-        <ChatLog entries={messages} onHeartClick={likeMessage} />
+        <ChatLog entries={entriesData} onLikeToggle={toggleLike} />
       </main>
     </div>
   );
